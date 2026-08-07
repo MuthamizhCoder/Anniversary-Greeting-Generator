@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>?? Anniversary Greeting Generator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="icon" href="favicon.ico">
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+
+<div class="logo">
+ 
+<i class="fa-solid fa-heart" style="color:#ff4081;"></i>
+Anniversary Greeting Generator</div>
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#templates">Templates</a>
+
+<a href="#countdown">Countdown</a>
+
+<a href="#share">Share</a>
+
+
+<button id="themeToggle">
+    <i class="fa-solid fa-moon"></i>
+</button>
+
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<h1>
+Create Beautiful Anniversary Greetings
+</h1>
+
+<p>
+Celebrate your special day with beautiful greeting templates,
+countdown timer and QR code sharing.
+</p>
+<div class="hero-buttons">
+
+<button id="startBtn">
+Create Greeting
+</button>
+
+<button id="copyLink">
+<i class="fa-solid fa-copy"></i> Copy Link
+</button>
+
+</div>
+
+</section>
+
+<section id="templates">
+
+<h2>
+Choose Greeting Template
+</h2>
+
+<div class="template-container">
+
+<div class="template-card" data-template="template1">
+
+<h3><i class="fa-solid fa-heart"></i> Romantic Roses</h3>
+
+<p>
+Classic red rose theme with elegant typography.
+</p>
+
+<button class="selectTemplate">
+Select
+</button>
+
+</div>
+
+<div class="template-card" data-template="template2">
+
+<h3><i class="fa-solid fa-seedling"></i> Elegant Floral</h3>
+
+<p>
+Soft floral design with pastel colors.
+</p>
+
+<button class="selectTemplate">
+Select
+</button>
+
+</div>
+
+<div class="template-card" data-template="template3">
+
+<h3><i class="fa-solid fa-star"></i> Golden Celebration</h3>
+
+<p>
+Luxury gold theme for milestone anniversaries.
+</p>
+
+<button class="selectTemplate">
+Select
+</button>
+
+</div>
+
+<div class="template-card" data-template="template4">
+
+<h3><i class="fa-solid fa-gift"></i> Modern Minimal</h3>
+
+<p>
+Clean and modern greeting layout.
+</p>
+
+<button class="selectTemplate">
+Select
+</button>
+
+</div>
+
+<div class="template-card" data-template="template5">
+
+<h3><i class="fa-solid fa-gem"></i> Classic Blue</h3>
+
+<p>
+Professional blue theme with elegant animations.
+</p>
+
+<button class="selectTemplate">
+Select
+</button>
+
+</div>
+
+</div>
+
+</section>
+<!-- Countdown Section -->
+<section id="countdown" class="countdown-section">
+
+    <h2><i class="fa-solid fa-hourglass-half"></i> Anniversary Countdown</h2>
+
+    <p>Select your anniversary date.</p>
+
+    <div class="countdown-box">
+
+        <input type="date" id="anniversaryDate">
+
+        <button id="calculateBtn">
+            Calculate Countdown
+        </button>
+
+    </div>
+
+    <div id="countdownResult">
+        Your countdown will appear here.
+    </div>
+
+</section>
+
+<!-- Greeting Message -->
+<section class="message-section">
+
+<h2><i class="fa-solid fa-envelope-open-text"></i> Personalize Your Greeting</h2>
+    <input
+        type="text"
+        id="receiverName"
+        placeholder="Recipient Name">
+
+    <textarea
+        id="message"
+        rows="6"
+        placeholder="Write your anniversary wishes here..."></textarea>
+		
+
+    <button id="previewBtn">
+        Preview Greeting
+    </button>
+
+</section>
+
+<!-- Greeting Preview -->
+<section class="preview-section">
+
+    <h2><i class="fa-solid fa-gift"></i> Greeting Preview</h2>
+
+    <div id="previewCard">
+
+    
+   
+
+
+
+    <h3 id="previewName">
+        Dear Loved One <i class="fa-solid fa-heart" style="color:red;"></i>
+    </h3>
+
+    <p id="previewMessage">
+        Your greeting message will appear here.
+    </p>
+
+</div>
+
+
+<div class="download-area">
+    <button id="downloadBtn">
+        <i class="fa-solid fa-download"></i>
+        Download Greeting
+    </button>
+</div>
+
+<button id="downloadPDF">
+    <i class="fa-solid fa-file-pdf"></i>
+    Download PDF
+</button>
+
+   
+
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<div class="music-area">
+    <button id="musicBtn">
+        <i class="fa-solid fa-music"></i> Play Music
+    </button>
+</div>
+<br><br>
+
+<button id="whatsappBtn">
+    <i class="fa-brands fa-whatsapp"></i>
+    Share on WhatsApp
+</button>
+
+</section>
+<!-- QR Code -->
+<section id="share">
+
+    <h2><i class="fa-solid fa-share-nodes"></i> Share Greeting</h2>
+
+    <p>
+        Generate a QR Code for easy sharing.
+    </p>
+
+    <button id="generateQR">
+        Generate QR Code
+    </button>
+
+    <div id="qrcode"></div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+
+<h3>Anniversary Greeting Generator</h3>
+
+<p>Create memorable anniversary greetings with beautiful templates.</p>
+
+<div>
+
+<i class="fa-brands fa-facebook"></i>
+
+<i class="fa-brands fa-instagram"></i>
+
+<i class="fa-brands fa-linkedin"></i>
+
+</div>
+
+<p>
+
+� 2026 M. Muthamizh Selvi
+
+</p>
+
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+<script src="script.js"></script>
+
+
+
+</body>
+</html>
